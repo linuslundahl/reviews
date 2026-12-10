@@ -1,0 +1,12 @@
+name: reviews
+
+services:
+  web:
+    build: .
+    image: reviews
+    container_name: reviews
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Stockholm
+    ports:
+      - "${HOST_PORT:-8478}:8478"

@@ -1,0 +1,203 @@
+@font-face {
+  font-family: "Exposure VAR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/ExposureVAR-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/InterVariable-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/OpenMono-Regular.woff2") format("woff2");
+}
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #4a4a4a;
+  background: #f7d6d0;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #f7d6d0;
+  --fg: #4a4a4a;
+  --muted: #4a4a4a;
+  --line: #e2b4bd;
+  --card: #fff5f5;
+  --accent: #a34f62;
+  --font-ui: "OpenMono", monospace;
+}
+
+:root[data-theme="dark"] {
+  color: #fff5f5;
+  background: #4a4a4a;
+  color-scheme: dark;
+  --bg: #4a4a4a;
+  --fg: #fff5f5;
+  --muted: #f7d6d0;
+  --line: #e2b4bd;
+  --card: #4a4a4a;
+  --accent: #e2b4bd;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Exposure VAR", serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.review-menu {
+  min-width: var(--anchor-width, 8rem);
+  max-height: var(--available-height, 80vh);
+  padding: 0.3rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: 0 0.75rem 2rem #0002;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+}
+
+.review-menu [data-slot="menu-item"],
+.review-menu [data-slot="menu-radio-item"] {
+  padding: 0.5rem 0.5rem 0.5rem 2rem;
+  cursor: pointer;
+}
+
+.review-menu [data-slot="menu-item"][data-highlighted],
+.review-menu [data-slot="menu-radio-item"][data-highlighted] {
+  background: var(--card);
+}
+
+.review-menu [data-slot="menu-item-indicator"] {
+  display: grid;
+  width: 1rem;
+  place-items: center;
+}
+
+.review-menu [data-slot="menu-item"] > svg {
+  margin-right: 0.5rem;
+}
+
+a {
+  color: inherit;
+}
+
+.truncate {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-expand {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.truncate-expand > .truncate-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-expanded {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: min(90vw, 60rem);
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: var(--bg);
+  box-shadow: 0 0 0 0.2rem var(--bg);
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  text-transform: inherit;
+  white-space: normal;
+}
+
+.truncate-expand:hover {
+  z-index: 30;
+}
+
+.truncate-expand:hover > .truncate-expanded {
+  display: block;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: var(--accent);
+}

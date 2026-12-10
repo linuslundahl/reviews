@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/public
+**/.git
+**/.DS_Store
+**/npm-debug.log
+**/.env
+.gitignore
+.editorconfig
+Dockerfile
+docker-compose.yml
+README.md
